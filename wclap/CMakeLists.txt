@@ -24,7 +24,7 @@ set(BINARY_DATA)
 if(CIRCUIT_FORGE_VARIANT STREQUAL "editor") # only the editor has a font and pictures
     circuit_forge_binary_data(BINARY_DATA BinaryData "${ROOT}/assets/logo.svg" "${ROOT}/assets/zlaudio.svg"
         "${ROOT}/assets/icon/shut-down-line.svg" "${ROOT}/assets/icon/split-cells-horizontal.svg"
-        "${ROOT}/assets/font/MiSansLatin-Medium.ttf")
+        "${CMAKE_CURRENT_LIST_DIR}/fonts/OpenSans-SemiBold.ttf")
 endif()
 
 file(GLOB_RECURSE DSP_SOURCES "${SRC}/dsp/*.cpp")
@@ -38,6 +38,7 @@ target_link_libraries(zl_warm_processor PUBLIC circuit_forge_juce)
 if(CIRCUIT_FORGE_VARIANT STREQUAL "editor")
     file(GLOB_RECURSE UI_SOURCES "${SRC}/panel/*.cpp" "${SRC}/gui/*.cpp" "${SRC}/state/*.cpp")
     add_executable(zl_warm_editor editor.cpp "${SRC}/PluginEditor.cpp" ${UI_SOURCES} "${FRIZ}/friz/friz.cpp")
+    target_compile_definitions(zl_warm_editor PRIVATE ZLWARM_OPEN_SANS=1) # MiSans isn't under a free licence
     target_compile_options(zl_warm_editor PRIVATE -w)
     target_link_libraries(zl_warm_editor PRIVATE zl_warm_processor)
     circuit_forge_editor(zl_warm_editor BUNDLE "${BUNDLE}" PAGE "${CMAKE_CURRENT_LIST_DIR}/index.html")

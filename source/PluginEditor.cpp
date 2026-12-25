@@ -23,8 +23,13 @@ PluginEditor::PluginEditor(PluginProcessor &p) :
         processorRef.states.addParameterListener(ID, this);
     }
     // set font
+#ifdef ZLWARM_OPEN_SANS // a build that can't carry MiSans under its agreement
+    auto sourceCodePro = juce::Typeface::createSystemTypefaceFor(BinaryData::OpenSansSemiBold_ttf,
+                                                                 BinaryData::OpenSansSemiBold_ttfSize);
+#else
     auto sourceCodePro = juce::Typeface::createSystemTypefaceFor(BinaryData::MiSansLatinMedium_ttf,
                                                                  BinaryData::MiSansLatinMedium_ttfSize);
+#endif
     juce::LookAndFeel::getDefaultLookAndFeel().setDefaultSansSerifTypeface(sourceCodePro);
 
     // add main panel

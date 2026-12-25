@@ -1,5 +1,5 @@
 title = "ZL Warm"
-description = "Distortion and saturation. The editor uses the font MiSans."
+description = "Distortion and saturation."
 authors = ["zsliu98"]
 license = "GPL-3.0-or-later"
 homepage = "https://github.com/ZL-Audio/ZLWarm"
@@ -7,18 +7,17 @@ homepage = "https://github.com/ZL-Audio/ZLWarm"
 [upstream]
 repository = "https://github.com/ZL-Audio/ZLWarm"
 commit = "acb0598c97d6a40bb3c7400f3b800e0bdf698863"
-changes = "Built for WebAssembly, with the editor as a separate web module."
+changes = "Built for WebAssembly, with the editor as a separate web module. Its font is Open Sans instead of MiSans."
 
-# Its agreement allows it inside an application that names it, not on its own and not changed
+# In place of the original's MiSans, which isn't under a free licence. From the font's own name table
 [[component]]
-name = "MiSans Latin"
+name = "Open Sans"
 kind = "font"
-license = "LicenseRef-MiSans"
-url = "https://hyperos.mi.com/font/en/"
-copyright = ["Copyright © 2020-2023 Beijing Xiaomi Mobile Software Co.,Ltd. All Rights Reserved."]
-note = "the font of the plugin's editor, unchanged"
-paths = ["assets/font/MiSansLatin-Medium.ttf"]
-notice = ["wclap/licenses/misans.txt"]
+license = "Apache-2.0"
+url = "https://github.com/googlefonts/opensans"
+copyright = ["Digitized data copyright © 2011, Google Corporation."]
+paths = ["wclap/fonts/OpenSans-SemiBold.ttf"]
+notice = ["wclap/fonts/LICENSE.txt"]
 
 # The README credits it, and the outlines are the same
 [[component]]
