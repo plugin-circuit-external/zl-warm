@@ -70,6 +70,16 @@ namespace zlInterface {
             uiBase->fillRoundedInnerShadowRectangle(g, boxBounds, cornerSize, {.blurRadius = 0.45f, .flip = true});
         }
 
+        // JUCE 8 lays the item that must be visible over the box. This menu is drawn to open below it
+        juce::PopupMenu::Options getOptionsForComboBoxPopupMenu(juce::ComboBox &box, juce::Label &label) override {
+            return juce::PopupMenu::Options()
+                    .withTargetComponent(&box)
+                    .withInitiallySelectedItem(box.getSelectedId())
+                    .withMinimumWidth(box.getWidth())
+                    .withMaximumNumColumns(1)
+                    .withStandardItemHeight(label.getHeight());
+        }
+
         void getIdealPopupMenuItemSize(const juce::String &text, const bool isSeparator, int standardMenuItemHeight,
                                        int &idealWidth, int &idealHeight) override {
             juce::ignoreUnused(text, isSeparator, standardMenuItemHeight);

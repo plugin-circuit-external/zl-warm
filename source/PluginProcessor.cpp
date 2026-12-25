@@ -11,7 +11,9 @@ You should have received a copy of the GNU General Public License along with ZLI
 */
 
 #include "PluginProcessor.h"
+#ifndef ZLWARM_HEADLESS
 #include "PluginEditor.h"
+#endif
 
 //==============================================================================
 PluginProcessor::PluginProcessor()
@@ -95,6 +97,8 @@ void PluginProcessor::prepareToPlay(double sampleRate,
     auto channels = static_cast<juce::uint32>(juce::jmin(getMainBusNumInputChannels(), getMainBusNumOutputChannels()));
     juce::dsp::ProcessSpec spec{sampleRate, static_cast<juce::uint32>(samplesPerBlock), channels};
     controller.prepare(spec);
+    // a state loaded before the first prepare has chosen the oversampling, but could not know its latency
+    setLatencySamples(controller.getLatency());
 }
 
 void PluginProcessor::reset() {
@@ -139,7 +143,11 @@ bool PluginProcessor::hasEditor() const {
 }
 
 juce::AudioProcessorEditor *PluginProcessor::createEditor() {
+#ifdef ZLWARM_HEADLESS
+    return nullptr;
+#else
     return new PluginEditor(*this);
+#endif
     //    return new juce::GenericAudioProcessorEditor(*this);
 }
 

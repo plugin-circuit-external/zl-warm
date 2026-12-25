@@ -13,7 +13,6 @@
 
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_dsp/juce_dsp.h>
-#include <BinaryData.h>
 
 namespace zlstate {
     // int

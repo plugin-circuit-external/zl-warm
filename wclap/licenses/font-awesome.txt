@@ -1,0 +1,6 @@
+Font Awesome Free 6 by @fontawesome - https://fontawesome.com
+License - https://fontawesome.com/license/free (Icons: CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Copyright Fonticons, Inc.
+
+The cup in the plugin's logo is the icon "mug-hot", scaled and put into a frame by the author of ZL Warm.
